@@ -18,6 +18,7 @@ jobs:
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_OSSAMA_PORTFOLIO_F34EB || secrets.FIREBASE_SERVICE_ACCOUNT }}
           channelId: live
-          projectId: ossama-portfolio
+          projectId: ossama-portfolio-f34eb
+
