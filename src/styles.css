@@ -222,7 +222,11 @@ h3{font-size:21px;line-height:1.3;margin:0 0 4px;font-weight:600}
   .js .contact h2 .w span{transform:translateY(105%);transition:transform .9s var(--ease);transition-delay:calc(var(--i) * 90ms)}
   .js .contact h2.in .w span{transform:none}
 }
-.contact p{max-width:50ch;margin:0 auto 32px;color:var(--muted-dark);font-size:19px}
+.contact p{max-width:50ch;margin:0 auto 24px;color:var(--muted-dark);font-size:19px}
+.contact-email-box{margin:0 auto 36px}
+.email-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:clamp(15px,2.2vw,19px);color:var(--navy);background:rgba(20,33,48,.08);padding:10px 22px;border-radius:100px;text-decoration:none;font-weight:500;border:1px solid rgba(20,33,48,.14);transition:background .25s var(--ease),color .25s,transform .25s var(--ease),box-shadow .25s}
+.email-badge:hover{background:var(--navy);color:var(--cream);transform:translateY(-2px);box-shadow:0 6px 20px rgba(20,33,48,.18)}
+.email-badge svg{flex-shrink:0}
 .contact .btns{justify-content:center}
 footer{background:var(--navy);border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-family:var(--mono);font-size:12.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
