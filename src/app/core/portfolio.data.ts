@@ -22,7 +22,7 @@ export interface TerminalLine { segs: TerminalSegment[]; ok?: boolean; dim?: boo
 export const PROFILE: Profile = {
   name: 'Ossama Saidi',
   firstName: 'OSSAMA',
-  email: 'ossama.saidi.eng@gmail.com',
+  email: 'contact@ossamasaidi.com',
   linkedin: 'https://www.linkedin.com/in/ossama-saidi',
   location: 'Oujda, Morocco',
 };

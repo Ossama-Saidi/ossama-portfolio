@@ -44,3 +44,8 @@ Thumbs.db
 # Firebase
 firebase-debug.log
 .firebase/
+
+# Local IDE / Agents
+.agents/
+.claude/
+skills-lock.json
