@@ -10,7 +10,7 @@
       I’ll reply as soon as I can.
     </p>
     <div class="contact-email-box" data-reveal style="--d: 0.06s">
-      <a class="email-badge" [href]="mailto" title="Send an email to {{ profile.email }}">
+      <a class="email-badge" [href]="mailto" (click)="handleEmailClick($event)" title="Send an email to {{ profile.email }}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect width="20" height="16" x="2" y="4" rx="2"/>
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
@@ -19,9 +19,55 @@
       </a>
     </div>
     <div class="btns" data-reveal style="--d: 0.1s">
-      <a class="btn dark" appMagnetic [href]="mailto">Send an email</a>
+      <a class="btn dark" appMagnetic [href]="mailto" (click)="handleEmailClick($event)">Send an email</a>
       <button class="btn ghost-dark" appMagnetic type="button" (click)="copyEmail()">Copy email address</button>
       <a class="btn ghost-dark" appMagnetic [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
+
+  @if (modalOpen()) {
+    <div class="email-modal-backdrop" (click)="closeModal()">
+      <div class="email-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="email-modal-hdr">
+          <h3 id="modal-title">Send an Email</h3>
+          <button class="modal-close" type="button" (click)="closeModal()" aria-label="Close dialog">✕</button>
+        </div>
+        <p class="modal-sub">Choose your preferred email client for <b>{{ profile.email }}</b>:</p>
+        <div class="modal-options">
+          <a class="modal-opt" [href]="gmailUrl" target="_blank" rel="noopener" (click)="closeModal()">
+            <span class="opt-icon gmail-icon">G</span>
+            <span class="opt-text">
+              <b>Gmail (Web)</b>
+              <small>Open in browser compose</small>
+            </span>
+            <span class="opt-arrow">↗</span>
+          </a>
+          <a class="modal-opt" [href]="outlookUrl" target="_blank" rel="noopener" (click)="closeModal()">
+            <span class="opt-icon outlook-icon">✉</span>
+            <span class="opt-text">
+              <b>Outlook (Web)</b>
+              <small>Open in Outlook.com</small>
+            </span>
+            <span class="opt-arrow">↗</span>
+          </a>
+          <a class="modal-opt" [href]="mailto" (click)="closeModal()">
+            <span class="opt-icon app-icon">💻</span>
+            <span class="opt-text">
+              <b>Default Email App</b>
+              <small>Apple Mail, Windows Mail, Thunderbird</small>
+            </span>
+            <span class="opt-arrow">↗</span>
+          </a>
+          <button class="modal-opt btn-opt" type="button" (click)="copyEmail(); closeModal()">
+            <span class="opt-icon copy-icon">📋</span>
+            <span class="opt-text">
+              <b>Copy Address</b>
+              <small>{{ profile.email }}</small>
+            </span>
+            <span class="opt-arrow">✓</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
 </section>
